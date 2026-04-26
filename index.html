@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglés · Telling the Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090F; --surface:#0D1220; --surface2:#131928; --border:#1E2D4A;
+  --ny:#FFD700; --ny-d:rgba(255,215,0,.13);
+  --ng:#00FFB2; --ng-d:rgba(0,255,178,.13);
+  --nc:#00CFFF; --nc-d:rgba(0,207,255,.11);
+  --np:#CC44FF; --np-d:rgba(204,68,255,.11);
+  --nr:#FF3A5C; --nr-d:rgba(255,58,92,.11);
+  --white:#EEF4FF; --muted:#4A6080;
+}
+html{font-size:18px}
+body{font-family:'Exo 2',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 4px);pointer-events:none;z-index:0}
+
+/* ── HEADER ── */
+.hdr{background:rgba(7,9,15,.97);backdrop-filter:blur(16px);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;border-bottom:2px solid var(--ny);box-shadow:0 0 24px rgba(255,215,0,.18)}
+.logo{font-size:1.1rem;font-weight:900;color:var(--ny);letter-spacing:2px;text-shadow:0 0 12px rgba(255,215,0,.7)}
+.logo span{color:var(--nc)}
+.clk{font-weight:900;font-size:1rem;border:2px solid var(--ny);color:var(--ny);padding:5px 16px;border-radius:4px;letter-spacing:2px;text-shadow:0 0 8px rgba(255,215,0,.5);box-shadow:0 0 12px rgba(255,215,0,.2);min-width:95px;text-align:center}
+
+/* ── PROGRESS ── */
+.pbar{height:4px;background:var(--border)}
+.pfil{height:100%;background:linear-gradient(90deg,var(--ny),var(--ng));transition:width .5s;box-shadow:0 0 10px var(--ny)}
+
+/* ── STEPS ── */
+.steps{background:rgba(7,9,15,.95);padding:8px 10px 10px;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.st{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 5px;border-radius:6px;transition:background .2s}
+.st:hover{background:rgba(255,215,0,.07)}
+.sdot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all .25s}
+.sdot.done{background:rgba(255,215,0,.5)}
+.sdot.active{background:var(--ny);transform:scale(1.6);box-shadow:0 0 10px var(--ny)}
+.slbl{font-size:.55rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.st:has(.sdot.active) .slbl{color:var(--ny)}
+
+/* ── LAYOUT ── */
+.wrap{max-width:860px;margin:0 auto;padding:22px 14px 100px;position:relative;z-index:1}
+.sec{display:none;animation:fadeUp .4s ease}
+.sec.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── COVER ── */
+.cov{background:var(--surface);border-radius:18px;padding:44px 28px;position:relative;overflow:hidden;border:1px solid var(--ny);box-shadow:0 0 40px rgba(255,215,0,.1)}
+.cov-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,215,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.04) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.cov-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,207,255,.12) 0%,transparent 70%);top:-150px;right:-100px;pointer-events:none}
+.cov-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ny);color:var(--ny);font-size:.8rem;font-weight:800;padding:5px 15px;border-radius:3px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;position:relative;z-index:1;text-shadow:0 0 8px rgba(255,215,0,.5)}
+.cov-title{font-size:2.6rem;line-height:1.1;margin-bottom:10px;position:relative;z-index:1;font-weight:900}
+.cov-title .t1{color:var(--ny);text-shadow:0 0 20px rgba(255,215,0,.7)}
+.cov-title .t2{color:var(--nc);text-shadow:0 0 20px rgba(0,207,255,.7)}
+.cov-sub{font-size:1rem;color:rgba(238,244,255,.65);font-weight:600;max-width:480px;line-height:1.75;margin-bottom:26px;position:relative;z-index:1}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;position:relative;z-index:1}
+.badge{border:1px solid var(--border);color:var(--muted);padding:5px 14px;border-radius:3px;font-size:.78rem;font-weight:700;letter-spacing:.5px}
+.cov-list{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:18px 22px;position:relative;z-index:1}
+.cov-list h3{font-weight:900;color:var(--ng);font-size:.82rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.crow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-weight:700;font-size:.88rem;color:rgba(238,244,255,.65)}
+.crow:last-child{border-bottom:none}
+.cico{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0}
+.cmin{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:800;letter-spacing:.5px}
+
+/* ── CARD ── */
+.card{background:var(--surface);border-radius:14px;padding:26px;margin-bottom:18px;border:1px solid var(--border)}
+
+/* ── SECTION HEAD ── */
+.sh{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.shico{width:52px;height:52px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;flex-shrink:0;border:1px solid var(--border)}
+.shmeta{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:4px}
+.shtitle{font-size:1.9rem;font-weight:900;line-height:1.15}
+
+/* ── INFO BOXES ── */
+.box{border-radius:10px;padding:15px 18px;margin:13px 0;font-size:.95rem;line-height:1.82;font-weight:600;border-left:4px solid}
+.bx-y{background:var(--ny-d);border-color:var(--ny)}
+.bx-g{background:var(--ng-d);border-color:var(--ng)}
+.bx-c{background:var(--nc-d);border-color:var(--nc)}
+.bx-p{background:var(--np-d);border-color:var(--np)}
+.bx-r{background:var(--nr-d);border-color:var(--nr)}
+
+/* ── CLOCK DISPLAY ── */
+.clock-hero{text-align:center;padding:24px;background:rgba(0,0,0,.3);border-radius:14px;border:1px solid var(--border);margin:16px 0}
+.clock-face{font-size:4rem;font-weight:900;color:var(--ny);text-shadow:0 0 30px rgba(255,215,0,.6);letter-spacing:4px;margin-bottom:8px;font-family:'Exo 2',sans-serif}
+.clock-en{font-size:1.5rem;font-weight:900;color:var(--nc);text-shadow:0 0 15px rgba(0,207,255,.5);margin-bottom:4px}
+.clock-es{font-size:.9rem;color:var(--muted);font-weight:700;margin-bottom:12px}
+
+/* ── TIME GRID ── */
+.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+@media(max-width:500px){.time-grid{grid-template-columns:1fr}}
+.tc{background:var(--surface2);border-radius:12px;padding:16px;cursor:pointer;border:1px solid var(--border);transition:all .2s;text-align:center}
+.tc:hover{border-color:var(--ny);transform:translateY(-3px);box-shadow:0 0 18px rgba(255,215,0,.15)}
+.tc:active{transform:scale(.96)}
+.tc.playing{border-color:var(--ny);box-shadow:0 0 0 3px rgba(255,215,0,.2)}
+.tc-time{font-size:1.8rem;font-weight:900;color:var(--ny);text-shadow:0 0 15px rgba(255,215,0,.5);margin-bottom:4px}
+.tc-en{font-weight:900;font-size:.95rem;color:var(--nc);margin-bottom:3px}
+.tc-es{font-size:.78rem;color:var(--muted);font-weight:700}
+.tc-tip{font-size:.7rem;color:rgba(255,215,0,.5);font-weight:700;margin-top:4px}
+
+/* ── RULE BLOCKS ── */
+.rules-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.rule{background:var(--surface2);border-radius:10px;padding:14px 16px;border-left:4px solid;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:14px}
+.rule:hover{transform:translateX(4px)}
+.rule.playing{box-shadow:0 0 0 2px rgba(0,255,178,.3)}
+.rule-y{border-color:var(--ny)}
+.rule-g{border-color:var(--ng)}
+.rule-c{border-color:var(--nc)}
+.rule-p{border-color:var(--np)}
+.rule-icon{font-size:1.4rem;flex-shrink:0;width:36px;text-align:center}
+.rule-en{font-weight:900;font-size:1rem;margin-bottom:3px}
+.rule-y .rule-en{color:var(--ny)}
+.rule-g .rule-en{color:var(--ng)}
+.rule-c .rule-en{color:var(--nc)}
+.rule-p .rule-en{color:var(--np)}
+.rule-es{font-size:.82rem;color:var(--muted);font-weight:700}
+.rule-ex{font-size:.82rem;font-weight:700;color:rgba(238,244,255,.6);margin-top:3px}
+
+/* ── SPKBTN ── */
+.spkbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid;border-radius:20px;padding:4px 12px;font-size:.72rem;font-weight:800;cursor:pointer;background:transparent;font-family:'Exo 2',sans-serif;transition:all .18s;letter-spacing:.5px}
+.sp-y{color:var(--ny);border-color:rgba(255,215,0,.35)}.sp-y:hover{background:rgba(255,215,0,.12);box-shadow:0 0 8px rgba(255,215,0,.3)}
+.sp-g{color:var(--ng);border-color:rgba(0,255,178,.35)}.sp-g:hover{background:rgba(0,255,178,.12)}
+.sp-c{color:var(--nc);border-color:rgba(0,207,255,.35)}.sp-c:hover{background:rgba(0,207,255,.12)}
+.sp-p{color:var(--np);border-color:rgba(204,68,255,.35)}.sp-p:hover{background:rgba(204,68,255,.12)}
+.sp-r{color:var(--nr);border-color:rgba(255,58,92,.35)}.sp-r:hover{background:rgba(255,58,92,.12)}
+
+/* ── TABLE ── */
+.ttable{width:100%;border-collapse:separate;border-spacing:0;border-radius:11px;overflow:hidden;margin:14px 0;border:1px solid var(--border)}
+.ttable thead tr{background:rgba(0,0,0,.5)}
+.ttable th{padding:12px 15px;font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--ny)}
+.ttable td{padding:12px 15px;font-size:.9rem;font-weight:700;border-bottom:1px solid var(--border);color:rgba(238,244,255,.85);vertical-align:middle}
+.ttable tr:last-child td{border-bottom:none}
+.ttable tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.t-time{color:var(--ny);font-weight:900;font-size:1.05rem}
+.t-en{color:var(--nc);font-weight:900}
+
+/* ── DIALOGUE BUBBLES ── */
+.dialogue{margin:14px 0;display:flex;flex-direction:column;gap:10px}
+.db{max-width:85%;padding:13px 17px;border-radius:12px;cursor:pointer;transition:all .18s}
+.db-q{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:4px 14px 14px 14px}
+.db-a{background:rgba(0,255,178,.07);border:1px solid rgba(0,255,178,.25);border-radius:14px 4px 14px 14px;align-self:flex-end}
+.db-q:hover{background:rgba(255,215,0,.16)}
+.db-a:hover{background:rgba(0,255,178,.15)}
+.db-q.playing{border-color:var(--ny)}
+.db-a.playing{border-color:var(--ng)}
+.db-label{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px}
+.db-en{font-weight:800;font-size:.97rem;margin-bottom:3px}
+.db-q .db-en{color:var(--ny)}.db-a .db-en{color:var(--ng)}
+.db-es{font-size:.78rem;color:var(--muted);font-weight:700}
+
+/* ── AUDIO PLAYER ── */
+.aplayer{border-radius:13px;padding:22px;margin:14px 0}
+.ap1{background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(0,0,0,.2));border:1.5px solid rgba(255,215,0,.3);box-shadow:0 0 20px rgba(255,215,0,.06)}
+.ap2{background:linear-gradient(135deg,rgba(0,207,255,.08),rgba(0,0,0,.2));border:1.5px solid rgba(0,207,255,.3);box-shadow:0 0 20px rgba(0,207,255,.06)}
+.apl-title{font-weight:900;font-size:1.05rem;margin-bottom:2px;color:var(--white);letter-spacing:.5px}
+.apl-sub{font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:16px}
+.aplctrl{display:flex;align-items:center;gap:14px}
+.pbtn{border:none;width:52px;height:52px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .18s,box-shadow .18s}
+.ap1 .pbtn{background:var(--ny);color:var(--bg);box-shadow:0 0 18px rgba(255,215,0,.55)}
+.ap2 .pbtn{background:var(--nc);color:var(--bg);box-shadow:0 0 18px rgba(0,207,255,.55)}
+.pbtn:hover{transform:scale(1.1)}.pbtn:active{transform:scale(.93)}
+.wf{flex:1;height:32px;display:flex;align-items:center;gap:2px}
+.wb{flex:1;border-radius:2px;height:5px;transition:height .15s}
+.ap1 .wb{background:rgba(255,215,0,.2)}.ap2 .wb{background:rgba(0,207,255,.2)}
+.wb.on{animation:wva 1s ease-in-out infinite alternate}
+@keyframes wva{from{height:3px}to{height:24px}}
+.wb:nth-child(1){animation-delay:0s}.wb:nth-child(2){animation-delay:.07s}.wb:nth-child(3){animation-delay:.14s}
+.wb:nth-child(4){animation-delay:.21s}.wb:nth-child(5){animation-delay:.28s}.wb:nth-child(6){animation-delay:.35s}
+.wb:nth-child(7){animation-delay:.42s}.wb:nth-child(8){animation-delay:.49s}.wb:nth-child(9){animation-delay:.56s}
+.wb:nth-child(10){animation-delay:.63s}.wb:nth-child(11){animation-delay:.7s}.wb:nth-child(12){animation-delay:.77s}
+.aplstat{font-size:.8rem;font-weight:800;min-width:88px;white-space:nowrap;color:var(--muted);letter-spacing:.5px}
+.pls{display:inline-block;width:7px;height:7px;border-radius:50%;animation:plsa .9s ease-in-out infinite;margin-right:5px}
+.ap1 .pls{background:var(--ny)}.ap2 .pls{background:var(--nc)}
+@keyframes plsa{0%,100%{transform:scale(1)}50%{transform:scale(1.9);opacity:.3}}
+.tr-btn{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--muted);padding:6px 14px;border-radius:5px;cursor:pointer;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.78rem;margin-top:12px;transition:all .18s;letter-spacing:.5px}
+.tr-btn:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.transcript{background:rgba(0,0,0,.3);border-radius:9px;padding:15px;margin-top:11px;font-size:.9rem;line-height:1.8;display:none;color:rgba(238,244,255,.85)}
+.transcript.show{display:block}
+
+/* ── READING ── */
+.rtext{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:22px;margin:14px 0;font-size:1.04rem;line-height:2.2;color:rgba(238,244,255,.9)}
+.rt{background:rgba(255,215,0,.12);color:var(--ny);padding:2px 7px;border-radius:4px;font-weight:900;cursor:pointer;border-bottom:1px solid rgba(255,215,0,.4);transition:all .18s}
+.rt:hover{background:rgba(255,215,0,.22)}
+.rg{background:rgba(0,255,178,.1);color:var(--ng);padding:2px 7px;border-radius:4px;font-weight:900;cursor:pointer;border-bottom:1px solid rgba(0,255,178,.35);transition:all .18s}
+.rg:hover{background:rgba(0,255,178,.2)}
+.rk{background:rgba(0,207,255,.1);color:var(--nc);padding:2px 7px;border-radius:4px;font-weight:900;cursor:pointer;border-bottom:1px solid rgba(0,207,255,.35);transition:all .18s}
+.rk:hover{background:rgba(0,207,255,.2)}
+
+/* ── QUIZ ── */
+.qtag{font-weight:900;font-size:.78rem;color:var(--muted);margin:16px 0 11px;text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.qtag::after{content:'';flex:1;height:1px;background:var(--border)}
+.qi{background:var(--surface2);border-radius:10px;padding:16px;margin-bottom:12px;border:1px solid var(--border);transition:border-color .25s}
+.qi.correct{border-color:var(--ng);background:rgba(0,255,178,.05)}
+.qi.incorrect{border-color:var(--nr);background:rgba(255,58,92,.05)}
+.qt{font-weight:800;color:var(--white);margin-bottom:10px;font-size:1rem;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:440px){.opts{grid-template-columns:1fr}}
+.ob{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:11px 14px;cursor:pointer;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.9rem;color:rgba(238,244,255,.7);text-align:left;transition:all .18s}
+.ob:hover:not(:disabled){border-color:var(--ny);color:var(--ny);background:rgba(255,215,0,.07)}
+.ob.ok{border-color:var(--ng)!important;background:rgba(0,255,178,.15)!important;color:var(--ng)!important}
+.ob.no{border-color:var(--nr)!important;background:rgba(255,58,92,.12)!important;color:var(--nr)!important}
+.ob:disabled{cursor:not-allowed}
+.fb{margin-top:8px;font-size:.84rem;font-weight:800;display:none}
+.qi.correct .fb{display:block;color:var(--ng)}
+.qi.incorrect .fb{display:block;color:var(--nr)}
+
+/* ── SCORE ── */
+.scard{border-radius:11px;padding:18px;text-align:center;display:none;margin-top:12px;background:rgba(0,0,0,.4);border:1px solid var(--border)}
+.scard.show{display:block}
+.snum{font-size:3rem;font-weight:900;color:var(--ny);margin:6px 0;text-shadow:0 0 20px rgba(255,215,0,.5)}
+.slbl{font-size:.82rem;font-weight:800;color:var(--muted);letter-spacing:.5px}
+
+/* ── WRITING ── */
+.wex{margin-bottom:20px}
+.wlabel{font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.wnum{width:26px;height:26px;background:var(--ny);color:var(--bg);border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;flex-shrink:0}
+.wrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:1.05rem;font-weight:800;color:var(--white)}
+.wblank-display{display:inline-block;min-width:140px;border-bottom:2px solid var(--border);text-align:center;font-weight:900;color:var(--ny);padding:3px 8px;vertical-align:bottom;transition:all .2s}
+.wopts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.wopt{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:20px;padding:7px 16px;cursor:pointer;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.86rem;color:rgba(238,244,255,.7);transition:all .18s}
+.wopt:hover:not(:disabled){border-color:var(--ny);color:var(--ny);background:rgba(255,215,0,.07)}
+.wopt.ok{border-color:var(--ng)!important;background:rgba(0,255,178,.15)!important;color:var(--ng)!important}
+.wopt.no{border-color:var(--nr)!important;background:rgba(255,58,92,.12)!important;color:var(--nr)!important}
+.wopt:disabled{cursor:not-allowed}
+.wfb{font-size:.83rem;font-weight:800;margin-top:5px;display:none}
+.wex.correct .wfb{display:block;color:var(--ng)}
+.wex.incorrect .wfb{display:block;color:var(--nr)}
+
+/* ── BUTTONS ── */
+.btn-go{background:var(--ny);color:var(--bg);border:none;padding:13px 28px;border-radius:6px;font-family:'Exo 2',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;letter-spacing:.5px;transition:transform .18s,box-shadow .18s;box-shadow:0 0 20px rgba(255,215,0,.4)}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,215,0,.6)}
+.btn-go:active{transform:translateY(0)}
+.btn-chk{background:var(--ng);color:var(--bg);border:none;padding:12px 26px;border-radius:6px;font-family:'Exo 2',sans-serif;font-size:.92rem;font-weight:900;cursor:pointer;letter-spacing:.5px;transition:transform .18s,box-shadow .18s;box-shadow:0 0 16px rgba(0,255,178,.4)}
+.btn-chk:hover{transform:translateY(-2px)}
+.btn-back{background:transparent;color:var(--muted);border:1px solid var(--border);padding:11px 22px;border-radius:6px;font-family:'Exo 2',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .18s;letter-spacing:.5px}
+.btn-back:hover{border-color:var(--ny);color:var(--ny)}
+.btn-rst{background:transparent;color:var(--muted);border:1px solid var(--border);padding:9px 18px;border-radius:6px;font-family:'Exo 2',sans-serif;font-weight:800;font-size:.86rem;cursor:pointer;transition:all .18s}
+.btn-rst:hover{border-color:var(--nr);color:var(--nr)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ── HW BANNER ── */
+.hwbanner{background:var(--surface);border-radius:14px;padding:30px 26px;text-align:center;margin-bottom:20px;border:1px solid var(--np);box-shadow:0 0 28px rgba(204,68,255,.1);position:relative;overflow:hidden}
+.hwbanner::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(204,68,255,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hwtag{display:inline-block;background:rgba(204,68,255,.15);border:1px solid rgba(204,68,255,.35);color:var(--np);font-weight:900;font-size:.76rem;padding:4px 14px;border-radius:3px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;position:relative;z-index:1}
+.hwtitle{font-size:2.2rem;font-weight:900;color:var(--np);margin-bottom:8px;text-shadow:0 0 20px rgba(204,68,255,.5);position:relative;z-index:1}
+.hwsub{font-size:.95rem;color:var(--muted);font-weight:700;line-height:1.75;position:relative;z-index:1}
+
+/* ── COMPLETION ── */
+.compcard{background:var(--surface);border-radius:14px;padding:48px 28px;text-align:center;margin-top:22px;border:1px solid var(--ny);box-shadow:0 0 40px rgba(255,215,0,.1);position:relative;overflow:hidden}
+.compcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(255,215,0,.01) 24px,rgba(255,215,0,.01) 25px);pointer-events:none}
+.comp-e{font-size:3.5rem;margin-bottom:14px;position:relative;z-index:1}
+.comp-t{font-size:1.9rem;font-weight:900;color:var(--ny);margin-bottom:14px;text-shadow:0 0 20px rgba(255,215,0,.5);position:relative;z-index:1}
+.comp-p{font-size:.97rem;color:rgba(238,244,255,.75);line-height:1.9;position:relative;z-index:1}
+.comp-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;position:relative;z-index:1}
+.comp-tag{border:1px solid rgba(255,215,0,.3);color:var(--ny);padding:7px 14px;border-radius:4px;font-size:.82rem;font-weight:800;cursor:pointer;transition:all .18s;letter-spacing:.5px}
+.comp-tag:hover{background:rgba(255,215,0,.1)}
+
+@media(max-width:520px){.cov-title{font-size:2.1rem}.shtitle{font-size:1.55rem}.card{padding:16px}.time-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">🕐 <span>TIME</span></div>
+  <div class="clk" id="clk">40:00</div>
+</div>
+<div class="pbar"><div class="pfil" id="pfil" style="width:0%"></div></div>
+<div class="steps" id="stepsRow"></div>
+
+<div class="wrap">
+
+<!-- ══════════ S0 PORTADA -->
+<div class="sec active" id="s0">
+  <div class="cov">
+    <div class="cov-grid"></div><div class="cov-glow"></div>
+    <span class="cov-tag">⭐ Clase 10 · Nivel Cero</span>
+    <h1 class="cov-title"><span class="t1">Telling</span><br><span class="t2">the Time</span></h1>
+    <p class="cov-sub">Aprende a decir y preguntar la hora en inglés. ¡Desde "Son las tres" hasta "Son las tres y cuarto" — todo lo que necesitas para hablar de la hora en el día a día! ⏰</p>
+    <div class="badges">
+      <span class="badge">⏱ 40 MIN</span><span class="badge">🔰 NIVEL CERO</span>
+      <span class="badge">🎧 LISTENING</span><span class="badge">📖 READING</span><span class="badge">✏️ WRITING</span>
+    </div>
+    <div class="cov-list">
+      <h3>// AGENDA DE HOY</h3>
+      <div class="crow"><div class="cico">🕐</div><span>Cómo preguntar y decir la hora</span><span class="cmin">~8 MIN</span></div>
+      <div class="crow"><div class="cico">📋</div><span>Reglas: en punto, y media, y cuarto, etc.</span><span class="cmin">~8 MIN</span></div>
+      <div class="crow"><div class="cico">💬</div><span>AM / PM y frases del día a día</span><span class="cmin">~5 MIN</span></div>
+      <div class="crow"><div class="cico">🎧</div><span>Listening — Escucha y comprensión</span><span class="cmin">~7 MIN</span></div>
+      <div class="crow"><div class="cico">📖</div><span>Reading — Lectura y análisis</span><span class="cmin">~7 MIN</span></div>
+      <div class="crow"><div class="cico">✏️</div><span>Writing — Práctica escrita</span><span class="cmin">~5 MIN</span></div>
+    </div>
+  </div>
+  <div class="nav"><div></div><button class="btn-go" onclick="go(1)">¡COMENZAR! →</button></div>
+</div>
+
+<!-- ══════════ S1 CÓMO PREGUNTAR Y DECIR LA HORA -->
+<div class="sec" id="s1">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(255,215,0,.08);border-color:rgba(255,215,0,.3)">🕐</div>
+      <div>
+        <div class="shmeta">Gramática · Sección 1 de 3</div>
+        <div class="shtitle" style="color:var(--ny)">¿Qué hora es? — What time is it?</div>
+      </div>
+    </div>
+
+    <div class="box bx-y">
+      <strong>🧠 Lo más importante:</strong><br>
+      En inglés, para preguntar la hora decimos: <strong>"What time is it?"</strong> o <strong>"What's the time?"</strong><br>
+      La respuesta siempre empieza con: <strong>"It is ___"</strong> (o la forma corta: <strong>"It's ___"</strong>)<br><br>
+      👆 Haz clic en las reglas y ejemplos de abajo para escuchar su pronunciación.
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
+      <div style="flex:1;min-width:200px;background:var(--surface2);border-radius:12px;padding:16px;border:1px solid rgba(255,215,0,.3);text-align:center;cursor:pointer" onclick="spk('What time is it?')">
+        <div style="font-size:.65rem;font-weight:800;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">Pregunta</div>
+        <div style="font-size:1.2rem;font-weight:900;color:var(--ny);text-shadow:0 0 12px rgba(255,215,0,.5);margin-bottom:4px">What time is it?</div>
+        <div style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:8px">¿Qué hora es?</div>
+        <button class="spkbtn sp-y">🔊 Escuchar</button>
+      </div>
+      <div style="flex:1;min-width:200px;background:var(--surface2);border-radius:12px;padding:16px;border:1px solid rgba(0,255,178,.3);text-align:center;cursor:pointer" onclick="spk('It is three o\'clock.')">
+        <div style="font-size:.65rem;font-weight:800;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">Respuesta</div>
+        <div style="font-size:1.2rem;font-weight:900;color:var(--ng);text-shadow:0 0 12px rgba(0,255,178,.5);margin-bottom:4px">It is three o'clock.</div>
+        <div style="font-size:.82rem;color:var(--muted);font-weight:700;margin-bottom:8px">Son las tres en punto.</div>
+        <button class="spkbtn sp-g">🔊 Escuchar</button>
+      </div>
+    </div>
+
+    <div class="box bx-c">
+      💡 <strong>¿Qué significa "o'clock"?</strong><br>
+      La palabra <strong>o'clock</strong> se usa cuando la hora es exacta (en punto). Viene de "of the clock" (del reloj).<br>
+      Se pronuncia: <button class="spkbtn sp-c" onclick="spk('o\'clock')">🔊 "o-klok"</button><br><br>
+      Ejemplos: <em>It's one o'clock · It's five o'clock · It's twelve o'clock</em>
+    </div>
+
+    <div style="font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin:18px 0 12px">// Las horas en punto — haz clic para escuchar</div>
+
+    <div class="time-grid" id="oclockGrid"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(0)">← INICIO</button>
+    <button class="btn-go" onclick="go(2)">REGLAS →</button>
+  </div>
+</div>
+
+<!-- ══════════ S2 REGLAS: Y MEDIA, CUARTO, ETC. -->
+<div class="sec" id="s2">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,255,178,.08);border-color:rgba(0,255,178,.3)">📋</div>
+      <div>
+        <div class="shmeta">Gramática · Sección 2 de 3</div>
+        <div class="shtitle" style="color:var(--ng)">Reglas para decir la hora</div>
+      </div>
+    </div>
+
+    <div class="box bx-g">
+      <strong>📌 En inglés existen 3 formas principales de decir la hora:</strong><br>
+      1️⃣ <strong>Past</strong> = y ... (minutos que han pasado de la hora)<br>
+      2️⃣ <strong>To</strong> = para las ... (minutos que faltan para la siguiente hora)<br>
+      3️⃣ <strong>Forma digital</strong> = decir los números directamente (3:20 = "three twenty")
+    </div>
+
+    <div style="font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin:18px 0 12px">// Reglas con ejemplos — haz clic en cada una para escuchar</div>
+
+    <div class="rules-grid">
+      <div class="rule rule-y" onclick="spkBubble('Half past three. It is half past three. Three thirty.',this)">
+        <div class="rule-icon">⏰</div>
+        <div>
+          <div class="rule-en">Half past ___ = y media</div>
+          <div class="rule-es">Cuando son los 30 minutos</div>
+          <div class="rule-ex">🕞 3:30 → <strong>It's half past three.</strong> (Son las tres y media.)</div>
+        </div>
+        <button class="spkbtn sp-y" style="flex-shrink:0;margin-left:auto" onclick="event.stopPropagation();spk('Half past three. It is half past three. Three thirty.')">🔊</button>
+      </div>
+
+      <div class="rule rule-g" onclick="spkBubble('Quarter past two. It is quarter past two. Two fifteen.',this)">
+        <div class="rule-icon">🕒</div>
+        <div>
+          <div class="rule-en">Quarter past ___ = y cuarto</div>
+          <div class="rule-es">Cuando son los 15 minutos</div>
+          <div class="rule-ex">🕑 2:15 → <strong>It's quarter past two.</strong> (Son las dos y cuarto.)</div>
+        </div>
+        <button class="spkbtn sp-g" style="flex-shrink:0;margin-left:auto" onclick="event.stopPropagation();spk('Quarter past two. It is quarter past two. Two fifteen.')">🔊</button>
+      </div>
+
+      <div class="rule rule-c" onclick="spkBubble('Quarter to five. It is quarter to five. Four forty-five.',this)">
+        <div class="rule-icon">🕔</div>
+        <div>
+          <div class="rule-en">Quarter to ___ = cuarto para las</div>
+          <div class="rule-es">Cuando faltan 15 minutos (los :45)</div>
+          <div class="rule-ex">🕓 4:45 → <strong>It's quarter to five.</strong> (Son las cinco menos cuarto.)</div>
+        </div>
+        <button class="spkbtn sp-c" style="flex-shrink:0;margin-left:auto" onclick="event.stopPropagation();spk('Quarter to five. It is quarter to five. Four forty-five.')">🔊</button>
+      </div>
+
+      <div class="rule rule-p" onclick="spkBubble('Ten past six. It is ten past six. Six ten.',this)">
+        <div class="rule-icon">🕕</div>
+        <div>
+          <div class="rule-en">___ past ___ = y (minutos)</div>
+          <div class="rule-es">Para minutos del 1 al 30</div>
+          <div class="rule-ex">🕖 6:10 → <strong>It's ten past six.</strong> (Son las seis y diez.)</div>
+        </div>
+        <button class="spkbtn sp-p" style="flex-shrink:0;margin-left:auto" onclick="event.stopPropagation();spk('Ten past six. It is ten past six. Six ten.')">🔊</button>
+      </div>
+
+      <div class="rule rule-y" onclick="spkBubble('Twenty to eight. It is twenty to eight. Seven forty.',this)">
+        <div class="rule-icon">🕗</div>
+        <div>
+          <div class="rule-en">___ to ___ = (minutos) para las</div>
+          <div class="rule-es">Para minutos del 31 al 59</div>
+          <div class="rule-ex">🕖 7:40 → <strong>It's twenty to eight.</strong> (Son las ocho menos veinte.)</div>
+        </div>
+        <button class="spkbtn sp-y" style="flex-shrink:0;margin-left:auto" onclick="event.stopPropagation();spk('Twenty to eight. It is twenty to eight. Seven forty.')">🔊</button>
+      </div>
+    </div>
+
+    <div style="font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin:18px 0 12px">// Tabla de referencia rápida — haz clic en cualquier hora para escucharla</div>
+
+    <table class="ttable">
+      <thead><tr><th>Digital</th><th>En inglés (PAST)</th><th>Traducción</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="t-time" onclick="spk('It is three o\'clock.')" style="cursor:pointer">3:00<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('three o\'clock')">🔊</button></td>
+          <td class="t-en">It's three o'clock.</td>
+          <td style="color:var(--muted)">Son las tres en punto.</td>
+        </tr>
+        <tr>
+          <td class="t-time" onclick="spk('It is five past three.')" style="cursor:pointer">3:05<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('five past three')">🔊</button></td>
+          <td class="t-en">It's five past three.</td>
+          <td style="color:var(--muted)">Son las tres y cinco.</td>
+        </tr>
+        <tr>
+          <td class="t-time" onclick="spk('It is quarter past three.')" style="cursor:pointer">3:15<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('quarter past three')">🔊</button></td>
+          <td class="t-en">It's quarter past three.</td>
+          <td style="color:var(--muted)">Son las tres y cuarto.</td>
+        </tr>
+        <tr>
+          <td class="t-time" onclick="spk('It is half past three.')" style="cursor:pointer">3:30<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('half past three')">🔊</button></td>
+          <td class="t-en">It's half past three.</td>
+          <td style="color:var(--muted)">Son las tres y media.</td>
+        </tr>
+        <tr>
+          <td class="t-time" onclick="spk('It is quarter to four.')" style="cursor:pointer">3:45<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('quarter to four')">🔊</button></td>
+          <td class="t-en">It's quarter to four.</td>
+          <td style="color:var(--muted)">Son las cuatro menos cuarto.</td>
+        </tr>
+        <tr>
+          <td class="t-time" onclick="spk('It is ten to four.')" style="cursor:pointer">3:50<br><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('ten to four')">🔊</button></td>
+          <td class="t-en">It's ten to four.</td>
+          <td style="color:var(--muted)">Son las cuatro menos diez.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(1)">← HORAS</button>
+    <button class="btn-go" onclick="go(3)">AM/PM →</button>
+  </div>
+</div>
+
+<!-- ══════════ S3 AM/PM + FRASES DEL DÍA -->
+<div class="sec" id="s3">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,207,255,.08);border-color:rgba(0,207,255,.3)">💬</div>
+      <div>
+        <div class="shmeta">Vocabulario · Sección 3 de 3</div>
+        <div class="shtitle" style="color:var(--nc)">AM · PM y frases útiles</div>
+      </div>
+    </div>
+
+    <div class="box bx-c">
+      <strong>📌 AM vs PM:</strong><br>
+      🌅 <strong>AM</strong> = de la madrugada/mañana (de 12:00 am a 11:59 am) → <button class="spkbtn sp-c" onclick="spk('A M')">🔊 "ay-em"</button><br>
+      🌙 <strong>PM</strong> = de la tarde/noche (de 12:00 pm a 11:59 pm) → <button class="spkbtn sp-c" onclick="spk('P M')">🔊 "pi-em"</button><br><br>
+      Ejemplo: <em onclick="spk('The meeting is at three PM.')" style="cursor:pointer">The meeting is at 3 PM.</em> <button class="spkbtn sp-c" onclick="spk('The meeting is at three PM.')">🔊</button> = La reunión es a las 3 de la tarde.
+    </div>
+
+    <div style="font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin:18px 0 12px">// Frases del día a día — haz clic en cada burbuja para escucharla</div>
+
+    <div class="dialogue">
+      <div class="db db-q" onclick="spkBubble('Excuse me, what time is it?',this)">
+        <div class="db-label">— Preguntando la hora</div>
+        <div class="db-en">Excuse me, what time is it?</div>
+        <div class="db-es">Disculpe, ¿qué hora es?</div>
+      </div>
+      <div class="db db-a" onclick="spkBubble('It is quarter past nine.',this)">
+        <div class="db-label">— Respondiendo</div>
+        <div class="db-en">It's quarter past nine.</div>
+        <div class="db-es">Son las nueve y cuarto.</div>
+      </div>
+      <div class="db db-q" onclick="spkBubble('What time does the class start?',this)">
+        <div class="db-label">— Preguntando a qué hora</div>
+        <div class="db-en">What time does the class start?</div>
+        <div class="db-es">¿A qué hora empieza la clase?</div>
+      </div>
+      <div class="db db-a" onclick="spkBubble('The class starts at half past ten in the morning.',this)">
+        <div class="db-label">— Respondiendo</div>
+        <div class="db-en">The class starts at half past ten in the morning.</div>
+        <div class="db-es">La clase empieza a las diez y media de la mañana.</div>
+      </div>
+      <div class="db db-q" onclick="spkBubble('What time does the store close?',this)">
+        <div class="db-label">— En la calle</div>
+        <div class="db-en">What time does the store close?</div>
+        <div class="db-es">¿A qué hora cierra la tienda?</div>
+      </div>
+      <div class="db db-a" onclick="spkBubble('It closes at eight PM.',this)">
+        <div class="db-label">— Respondiendo</div>
+        <div class="db-en">It closes at eight PM.</div>
+        <div class="db-es">Cierra a las ocho de la noche.</div>
+      </div>
+    </div>
+
+    <div class="box bx-y" style="margin-top:14px">
+      💡 <strong>Vocabulario extra útil:</strong><br>
+      <button class="spkbtn sp-y" onclick="spk('at')">🔊 at</button> = a las (para decir a qué hora) &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('in the morning')">🔊 in the morning</button> = de la mañana &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('in the afternoon')">🔊 in the afternoon</button> = de la tarde &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('at night')">🔊 at night</button> = de la noche &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('noon')">🔊 noon</button> = mediodía &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('midnight')">🔊 midnight</button> = medianoche
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(2)">← REGLAS</button>
+    <button class="btn-go" onclick="go(4)">LISTENING →</button>
+  </div>
+</div>
+
+<!-- ══════════ S4 LISTENING -->
+<div class="sec" id="s4">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,255,178,.08);border-color:rgba(0,255,178,.3)">🎧</div>
+      <div>
+        <div class="shmeta">Práctica · Sección 4 de 6</div>
+        <div class="shtitle" style="color:var(--ng)">LISTENING</div>
+      </div>
+    </div>
+    <div class="box bx-g">
+      <strong>📢 Instrucciones:</strong><br>
+      Escucha a <strong>Laura</strong> describir su rutina diaria, mencionando varias horas. Presta atención a cada hora que mencione y cómo la dice en inglés. Puedes reproducir el audio cuantas veces necesites. 🎧
+    </div>
+    <div class="aplayer ap1">
+      <div class="apl-title">🎙 Laura describe su día</div>
+      <div class="apl-sub">Audio en inglés · Haz clic en ▶ para escuchar</div>
+      <div class="aplctrl">
+        <button class="pbtn" id="pb1" onclick="playAud(1)">▶</button>
+        <div class="wf" id="wf1"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <span class="aplstat" id="ast1">LISTO 🎵</span>
+      </div>
+      <button class="tr-btn" onclick="togTr('tr1')">📄 VER TRANSCRIPCIÓN</button>
+      <div class="transcript" id="tr1">
+        <strong>📝 Transcripción completa:</strong><br><br>
+        "Hi! My name is Laura. Let me tell you about my daily routine. I wake up at seven o'clock in the morning. I have breakfast at half past seven. My English class starts at nine o'clock. At quarter past ten, I have a short break. I have lunch at half past twelve. In the afternoon, I go to the gym at three o'clock. I get home at quarter to six. I have dinner at seven thirty PM. And I go to bed at ten o'clock at night. What time do you wake up?"
+      </div>
+    </div>
+    <div class="box bx-y">
+      📖 <strong>Vocabulario del audio:</strong><br>
+      <button class="spkbtn sp-y" onclick="spk('I wake up')">🔊 I wake up</button> = me despierto &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('breakfast')">🔊 breakfast</button> = desayuno &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('short break')">🔊 short break</button> = descanso corto &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('I get home')">🔊 I get home</button> = llego a casa &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('I go to bed')">🔊 I go to bed</button> = me voy a dormir
+    </div>
+    <div class="qtag">// PREGUNTAS DE COMPRENSIÓN</div>
+    <div class="qi" id="q1"><div class="qt">1. ¿A qué hora se despierta Laura?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('q1',this,false)">At half past seven</button>
+        <button class="ob" onclick="ans('q1',this,true)">At seven o'clock</button>
+        <button class="ob" onclick="ans('q1',this,false)">At quarter past seven</button>
+        <button class="ob" onclick="ans('q1',this,false)">At six o'clock</button>
+      </div><div class="fb" id="fb-q1"></div>
+    </div>
+    <div class="qi" id="q2"><div class="qt">2. ¿A qué hora empieza la clase de inglés de Laura?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('q2',this,false)">At half past nine</button>
+        <button class="ob" onclick="ans('q2',this,false)">At quarter past nine</button>
+        <button class="ob" onclick="ans('q2',this,true)">At nine o'clock</button>
+        <button class="ob" onclick="ans('q2',this,false)">At ten o'clock</button>
+      </div><div class="fb" id="fb-q2"></div>
+    </div>
+    <div class="qi" id="q3"><div class="qt">3. ¿A qué hora va Laura al gimnasio?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('q3',this,false)">At two o'clock</button>
+        <button class="ob" onclick="ans('q3',this,true)">At three o'clock</button>
+        <button class="ob" onclick="ans('q3',this,false)">At half past three</button>
+        <button class="ob" onclick="ans('q3',this,false)">At four o'clock</button>
+      </div><div class="fb" id="fb-q3"></div>
+    </div>
+    <div class="qi" id="q4"><div class="qt">4. ¿A qué hora se va a dormir Laura?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('q4',this,false)">At nine o'clock</button>
+        <button class="ob" onclick="ans('q4',this,false)">At half past ten</button>
+        <button class="ob" onclick="ans('q4',this,true)">At ten o'clock</button>
+        <button class="ob" onclick="ans('q4',this,false)">At eleven o'clock</button>
+      </div><div class="fb" id="fb-q4"></div>
+    </div>
+    <div class="scard" id="sc-lis"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(3)">← AM/PM</button>
+    <button class="btn-go" onclick="go(5)">READING →</button>
+  </div>
+</div>
+
+<!-- ══════════ S5 READING -->
+<div class="sec" id="s5">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,207,255,.08);border-color:rgba(0,207,255,.3)">📖</div>
+      <div>
+        <div class="shmeta">Práctica · Sección 5 de 6</div>
+        <div class="shtitle" style="color:var(--nc)">READING</div>
+      </div>
+    </div>
+    <div class="box bx-c">
+      <strong>📢 Instrucciones:</strong><br>
+      Lee el horario de trabajo de Tom. Las <span class="rt" onclick="spk('hours')">horas</span> están en amarillo, las <span class="rg" onclick="spk('activities')">actividades</span> en verde y las <span class="rk" onclick="spk('time words')">palabras de tiempo</span> en azul. Haz clic en cualquier palabra resaltada para escucharla.
+    </div>
+    <div class="rtext">
+      My name is Tom. I work in a coffee shop. My shift starts <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('seven thirty AM')">7:30 AM</span>. First, I <span class="rg" onclick="spk('prepare the coffee machines')">prepare the coffee machines</span>. <span class="rk" onclick="spk('At')">At</span> <span class="rt" onclick="spk('eight o\'clock')">eight o'clock</span>, we <span class="rg" onclick="spk('open the shop')">open the shop</span>. The shop is very busy <span class="rk" onclick="spk('in the morning')">in the morning</span>. <span class="rk" onclick="spk('At')">At</span> <span class="rt" onclick="spk('half past ten')">half past ten</span>, I take a short break. I have lunch <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('one o\'clock')">one o'clock</span>. <span class="rk" onclick="spk('At')">At</span> <span class="rt" onclick="spk('quarter past two in the afternoon')">quarter past two PM</span>, a new colleague arrives to help. My shift ends <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('four o\'clock in the afternoon')">four o'clock PM</span>. Then I go home, rest, and have dinner <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('seven o\'clock')">seven o'clock</span>. I love my job!
+    </div>
+    <div class="box bx-y">
+      📖 <strong>Vocabulario:</strong><br>
+      <button class="spkbtn sp-y" onclick="spk('coffee shop')">🔊 coffee shop</button> = cafetería &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('shift')">🔊 shift</button> = turno (de trabajo) &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('take a break')">🔊 take a break</button> = tomar un descanso &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('colleague')">🔊 colleague</button> = colega &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('shift ends')">🔊 shift ends</button> = el turno termina
+    </div>
+    <div class="qtag">// PREGUNTAS DE COMPRENSIÓN</div>
+    <div class="qi" id="r1"><div class="qt">1. ¿A qué hora empieza el turno de Tom?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('r1',this,false)">At seven o'clock AM</button>
+        <button class="ob" onclick="ans('r1',this,true)">At 7:30 AM (half past seven)</button>
+        <button class="ob" onclick="ans('r1',this,false)">At eight o'clock AM</button>
+        <button class="ob" onclick="ans('r1',this,false)">At quarter past seven</button>
+      </div><div class="fb" id="fb-r1"></div>
+    </div>
+    <div class="qi" id="r2"><div class="qt">2. ¿A qué hora abren la cafetería?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('r2',this,false)">At half past seven</button>
+        <button class="ob" onclick="ans('r2',this,true)">At eight o'clock</button>
+        <button class="ob" onclick="ans('r2',this,false)">At half past eight</button>
+        <button class="ob" onclick="ans('r2',this,false)">At nine o'clock</button>
+      </div><div class="fb" id="fb-r2"></div>
+    </div>
+    <div class="qi" id="r3"><div class="qt">3. ¿A qué hora termina el turno de Tom?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('r3',this,false)">At two o'clock PM</button>
+        <button class="ob" onclick="ans('r3',this,false)">At three o'clock PM</button>
+        <button class="ob" onclick="ans('r3',this,true)">At four o'clock PM</button>
+        <button class="ob" onclick="ans('r3',this,false)">At five o'clock PM</button>
+      </div><div class="fb" id="fb-r3"></div>
+    </div>
+    <div class="qi" id="r4"><div class="qt">4. ¿A qué hora cena Tom?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('r4',this,false)">At six o'clock</button>
+        <button class="ob" onclick="ans('r4',this,true)">At seven o'clock</button>
+        <button class="ob" onclick="ans('r4',this,false)">At half past seven</button>
+        <button class="ob" onclick="ans('r4',this,false)">At eight o'clock</button>
+      </div><div class="fb" id="fb-r4"></div>
+    </div>
+    <div class="scard" id="sc-read"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(4)">← LISTENING</button>
+    <button class="btn-go" onclick="go(6)">WRITING →</button>
+  </div>
+</div>
+
+<!-- ══════════ S6 WRITING -->
+<div class="sec" id="s6">
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(255,215,0,.08);border-color:rgba(255,215,0,.3)">✏️</div>
+      <div>
+        <div class="shmeta">Práctica · Sección 6 de 6</div>
+        <div class="shtitle" style="color:var(--ny)">WRITING</div>
+      </div>
+    </div>
+    <div class="box bx-y">
+      <strong>📢 Instrucciones:</strong><br>
+      Elige cómo se dice correctamente cada hora en inglés. Haz clic en 🔊 para escuchar la opción correcta antes o después de elegir. ✏️
+    </div>
+    <div style="margin:22px 0" id="writingCls"></div>
+    <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center">
+      <button class="btn-chk" onclick="checkAllW('writingCls','sc-writ',clsData,'cls')">✅ VERIFICAR</button>
+      <button class="btn-rst" onclick="resetAllW('writingCls','sc-writ',clsData,'cls')">↺ LIMPIAR</button>
+    </div>
+    <div class="scard" id="sc-writ"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-back" onclick="go(5)">← READING</button>
+    <button class="btn-go" onclick="go(7)">TAREA →</button>
+  </div>
+</div>
+
+<!-- ══════════ S7 TAREA -->
+<div class="sec" id="s7">
+  <div class="hwbanner">
+    <div class="hwtag">// HOMEWORK</div>
+    <div class="hwtitle">TAREA PARA CASA</div>
+    <div class="hwsub">Tres ejercicios con contenido nuevo — todo aquí, sin buscar nada externo. 💪<br>Haz clic en 🔊 para escuchar cualquier audio o pronunciación.</div>
+  </div>
+
+  <!-- TAREA LISTENING -->
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,255,178,.08);border-color:rgba(0,255,178,.3)">🎧</div>
+      <div><div class="shmeta">TAREA · Parte 1 de 3</div><div class="shtitle" style="color:var(--ng)">Listening</div></div>
+    </div>
+    <div class="box bx-g">
+      Escucha a <strong>James</strong> describir su horario de trabajo y sus actividades del día. Presta atención a las horas que menciona. ¡Puedes reproducirlo cuantas veces necesites! 🎧
+    </div>
+    <div class="aplayer ap2">
+      <div class="apl-title">🎙 James y su horario semanal</div>
+      <div class="apl-sub">Audio en inglés · Haz clic en ▶ para escuchar</div>
+      <div class="aplctrl">
+        <button class="pbtn" id="pb2" onclick="playAud(2)">▶</button>
+        <div class="wf" id="wf2"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <span class="aplstat" id="ast2">LISTO 🎵</span>
+      </div>
+      <button class="tr-btn" onclick="togTr('tr2')">📄 VER TRANSCRIPCIÓN</button>
+      <div class="transcript" id="tr2">
+        <strong>📝 Transcripción completa:</strong><br><br>
+        "Hello! My name is James. I am a doctor. My day is very busy. I wake up at six o'clock every morning. I arrive at the hospital at half past seven. My first appointment is at eight o'clock. At quarter past nine, I have a meeting with my team. I have lunch at one o'clock PM. In the afternoon, I see more patients. My last appointment is at quarter to five. I leave the hospital at five thirty PM. I get home at quarter past six. I cook dinner at seven PM and I go to bed at ten thirty PM. It is a long day, but I love my work!"
+      </div>
+    </div>
+    <div class="box bx-g">
+      📖 <strong>Vocabulario:</strong><br>
+      <button class="spkbtn sp-g" onclick="spk('appointment')">🔊 appointment</button> = cita &nbsp;·&nbsp;
+      <button class="spkbtn sp-g" onclick="spk('meeting')">🔊 meeting</button> = reunión &nbsp;·&nbsp;
+      <button class="spkbtn sp-g" onclick="spk('patients')">🔊 patients</button> = pacientes &nbsp;·&nbsp;
+      <button class="spkbtn sp-g" onclick="spk('last appointment')">🔊 last appointment</button> = última cita &nbsp;·&nbsp;
+      <button class="spkbtn sp-g" onclick="spk('I leave')">🔊 I leave</button> = me voy / salgo
+    </div>
+    <div class="qtag">// PREGUNTAS</div>
+    <div class="qi" id="h1"><div class="qt">1. ¿A qué hora llega James al hospital?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('h1',this,false)">At seven o'clock</button>
+        <button class="ob" onclick="ans('h1',this,true)">At half past seven</button>
+        <button class="ob" onclick="ans('h1',this,false)">At quarter past seven</button>
+        <button class="ob" onclick="ans('h1',this,false)">At eight o'clock</button>
+      </div><div class="fb" id="fb-h1"></div>
+    </div>
+    <div class="qi" id="h2"><div class="qt">2. ¿A qué hora es la reunión con su equipo?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('h2',this,false)">At nine o'clock</button>
+        <button class="ob" onclick="ans('h2',this,false)">At half past nine</button>
+        <button class="ob" onclick="ans('h2',this,true)">At quarter past nine</button>
+        <button class="ob" onclick="ans('h2',this,false)">At ten o'clock</button>
+      </div><div class="fb" id="fb-h2"></div>
+    </div>
+    <div class="qi" id="h3"><div class="qt">3. ¿A qué hora es la última cita del día?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('h3',this,false)">At five o'clock</button>
+        <button class="ob" onclick="ans('h3',this,true)">At quarter to five</button>
+        <button class="ob" onclick="ans('h3',this,false)">At half past four</button>
+        <button class="ob" onclick="ans('h3',this,false)">At four o'clock</button>
+      </div><div class="fb" id="fb-h3"></div>
+    </div>
+    <div class="qi" id="h4"><div class="qt">4. ¿A qué hora se va a dormir James?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('h4',this,false)">At ten o'clock</button>
+        <button class="ob" onclick="ans('h4',this,true)">At ten thirty PM</button>
+        <button class="ob" onclick="ans('h4',this,false)">At eleven o'clock</button>
+        <button class="ob" onclick="ans('h4',this,false)">At half past eleven</button>
+      </div><div class="fb" id="fb-h4"></div>
+    </div>
+    <div class="scard" id="sc-hwlis"></div>
+  </div>
+
+  <!-- TAREA READING -->
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(0,207,255,.08);border-color:rgba(0,207,255,.3)">📖</div>
+      <div><div class="shmeta">TAREA · Parte 2 de 3</div><div class="shtitle" style="color:var(--nc)">Reading</div></div>
+    </div>
+    <div class="box bx-c">
+      Lee el texto. Las <span class="rt" onclick="spk('hours')">horas</span> en amarillo y las <span class="rk" onclick="spk('time words')">palabras de tiempo</span> en azul. Haz clic en cualquier parte resaltada para escucharla. 📖
+    </div>
+    <div class="rtext">
+      My name is Sofia. I am a student. My day starts very early. I wake up <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('six thirty AM')">six thirty AM</span>. I take a shower and have breakfast. I leave the house <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('quarter past seven')">quarter past seven</span>. My first class is <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('eight o\'clock')">eight o'clock</span>. <span class="rk" onclick="spk('At')">At</span> <span class="rt" onclick="spk('half past ten')">half past ten</span>, I have a free period and I study in the library. Lunch is <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('twelve thirty PM')">twelve thirty PM</span>. My last class ends <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('three o\'clock PM')">three o'clock PM</span>. <span class="rk" onclick="spk('At')">At</span> <span class="rt" onclick="spk('quarter to four')">quarter to four</span>, I take the bus home. I arrive home <span class="rk" onclick="spk('at')">at</span> <span class="rt" onclick="spk('half past four')">half past four</span>. I love studying!
+    </div>
+    <div class="box bx-y">
+      📖 <strong>Vocabulario:</strong><br>
+      <button class="spkbtn sp-y" onclick="spk('I take a shower')">🔊 I take a shower</button> = me ducho &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('free period')">🔊 free period</button> = período libre &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('library')">🔊 library</button> = biblioteca &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('ends')">🔊 ends</button> = termina &nbsp;·&nbsp;
+      <button class="spkbtn sp-y" onclick="spk('I take the bus')">🔊 I take the bus</button> = tomo el autobús
+    </div>
+    <div class="qtag">// PREGUNTAS</div>
+    <div class="qi" id="hr1"><div class="qt">1. ¿A qué hora sale Sofia de casa?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('hr1',this,false)">At seven o'clock</button>
+        <button class="ob" onclick="ans('hr1',this,true)">At quarter past seven</button>
+        <button class="ob" onclick="ans('hr1',this,false)">At half past seven</button>
+        <button class="ob" onclick="ans('hr1',this,false)">At six thirty</button>
+      </div><div class="fb" id="fb-hr1"></div>
+    </div>
+    <div class="qi" id="hr2"><div class="qt">2. ¿Qué hace Sofia a las half past ten?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('hr2',this,false)">Tiene clase</button>
+        <button class="ob" onclick="ans('hr2',this,false)">Come el almuerzo</button>
+        <button class="ob" onclick="ans('hr2',this,true)">Estudia en la biblioteca</button>
+        <button class="ob" onclick="ans('hr2',this,false)">Toma el autobús</button>
+      </div><div class="fb" id="fb-hr2"></div>
+    </div>
+    <div class="qi" id="hr3"><div class="qt">3. ¿A qué hora termina la última clase de Sofia?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('hr3',this,false)">At half past two</button>
+        <button class="ob" onclick="ans('hr3',this,false)">At quarter to three</button>
+        <button class="ob" onclick="ans('hr3',this,true)">At three o'clock PM</button>
+        <button class="ob" onclick="ans('hr3',this,false)">At quarter past three</button>
+      </div><div class="fb" id="fb-hr3"></div>
+    </div>
+    <div class="qi" id="hr4"><div class="qt">4. ¿A qué hora llega Sofia a casa?</div>
+      <div class="opts">
+        <button class="ob" onclick="ans('hr4',this,false)">At quarter to four</button>
+        <button class="ob" onclick="ans('hr4',this,false)">At four o'clock</button>
+        <button class="ob" onclick="ans('hr4',this,true)">At half past four</button>
+        <button class="ob" onclick="ans('hr4',this,false)">At quarter past four</button>
+      </div><div class="fb" id="fb-hr4"></div>
+    </div>
+    <div class="scard" id="sc-hwread"></div>
+  </div>
+
+  <!-- TAREA WRITING -->
+  <div class="card">
+    <div class="sh">
+      <div class="shico" style="background:rgba(255,215,0,.08);border-color:rgba(255,215,0,.3)">✏️</div>
+      <div><div class="shmeta">TAREA · Parte 3 de 3</div><div class="shtitle" style="color:var(--ny)">Writing</div></div>
+    </div>
+    <div class="box bx-y">
+      Elige cómo se dice correctamente cada hora en inglés. Haz clic en 🔊 para escuchar la respuesta correcta. ✏️
+    </div>
+    <div style="margin:22px 0" id="writingHw"></div>
+    <div style="display:flex;gap:11px;flex-wrap:wrap;align-items:center">
+      <button class="btn-chk" onclick="checkAllW('writingHw','sc-hwwrit',hwData,'hw')">✅ VERIFICAR</button>
+      <button class="btn-rst" onclick="resetAllW('writingHw','sc-hwwrit',hwData,'hw')">↺ LIMPIAR</button>
+    </div>
+    <div class="scard" id="sc-hwwrit"></div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="compcard">
+    <div class="comp-e">🚀</div>
+    <div class="comp-t">CLASE COMPLETADA</div>
+    <div class="comp-p">
+      ¡Excelente! Hoy aprendiste a decir la hora en inglés usando <strong>o'clock, half past, quarter past y quarter to</strong>. ¡Ya puedes hablar de tu rutina diaria en inglés! 🌟<br><br>
+      <em style="color:var(--muted)">💡 Consejo: mira el reloj varias veces al día y di la hora en inglés en voz alta. ¡Es la práctica más rápida que existe!</em>
+    </div>
+    <div class="comp-tags">
+      <span class="comp-tag" onclick="spk('What time is it?')">🔊 What time is it?</span>
+      <span class="comp-tag" onclick="spk('It is half past three.')">🔊 Half past three</span>
+      <span class="comp-tag" onclick="spk('It is quarter past five.')">🔊 Quarter past five</span>
+      <span class="comp-tag" onclick="spk('It is quarter to eight.')">🔊 Quarter to eight</span>
+      <span class="comp-tag" onclick="spk('It is seven o\'clock.')">🔊 Seven o'clock</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="btn-back" onclick="go(6)">← WRITING</button>
+    <button class="btn-go" onclick="go(0)">↺ REPASAR</button>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ═══════════ DATA ═══════════
+const OCLOCK_DATA=[
+  {time:'1:00',en:"It's one o'clock.",es:'Es la una en punto.',say:"It's one o'clock."},
+  {time:'3:00',en:"It's three o'clock.",es:'Son las tres en punto.',say:"It's three o'clock."},
+  {time:'6:00',en:"It's six o'clock.",es:'Son las seis en punto.',say:"It's six o'clock."},
+  {time:'9:00',en:"It's nine o'clock.",es:'Son las nueve en punto.',say:"It's nine o'clock."},
+  {time:'12:00',en:"It's twelve o'clock.",es:'Son las doce en punto.',say:"It's twelve o'clock."},
+  {time:'8:00',en:"It's eight o'clock.",es:'Son las ocho en punto.',say:"It's eight o'clock."},
+];
+
+const clsData=[
+  {hint:'¿Cómo se dice 2:30 en inglés?',opts:["It's half past two.","It's two past half.","It's quarter past two.","It's half to two."],correct:"It's half past two.",full:"It is half past two. Two thirty."},
+  {hint:'¿Cómo se dice 4:15 en inglés?',opts:["It's fifteen past four.","It's quarter to four.","It's quarter past four.","It's half past four."],correct:"It's quarter past four.",full:"It is quarter past four. Four fifteen."},
+  {hint:'¿Cómo se dice 7:45 en inglés?',opts:["It's quarter past seven.","It's quarter to eight.","It's quarter to seven.","It's half past seven."],correct:"It's quarter to eight.",full:"It is quarter to eight. Seven forty-five."},
+  {hint:'¿Cómo se dice 10:00 en inglés?',opts:["It's ten past o'clock.","It's o'clock ten.","It's ten o'clock.","It's half past ten."],correct:"It's ten o'clock.",full:"It is ten o'clock. Ten exactly."},
+  {hint:'¿Cómo se dice 5:20 en inglés?',opts:["It's twenty to five.","It's twenty past five.","It's half past five.","It's five twenty past."],correct:"It's twenty past five.",full:"It is twenty past five. Five twenty."},
+  {hint:'¿Cómo se dice 11:50 en inglés?',opts:["It's ten to twelve.","It's ten past twelve.","It's fifty past eleven.","It's half to twelve."],correct:"It's ten to twelve.",full:"It is ten to twelve. Eleven fifty."},
+  {hint:'¿Cómo se dice 3:30 en inglés?',opts:["It's thirty past three.","It's quarter past three.","It's half past three.","It's half to three."],correct:"It's half past three.",full:"It is half past three. Three thirty."},
+  {hint:'¿Cómo se dice 6:45 en inglés?',opts:["It's quarter to seven.","It's quarter past six.","It's quarter to six.","It's forty-five past six."],correct:"It's quarter to seven.",full:"It is quarter to seven. Six forty-five."},
+];
+
+const hwData=[
+  {hint:'¿Cómo se dice 8:30 en inglés?',opts:["It's half past eight.","It's eight past half.","It's quarter past eight.","It's thirty to eight."],correct:"It's half past eight.",full:"It is half past eight. Eight thirty."},
+  {hint:'¿Cómo se dice 9:15 en inglés?',opts:["It's fifteen past nine.","It's quarter past nine.","It's quarter to nine.","It's half past nine."],correct:"It's quarter past nine.",full:"It is quarter past nine. Nine fifteen."},
+  {hint:'¿Cómo se dice 12:45 en inglés?',opts:["It's quarter past twelve.","It's quarter to twelve.","It's quarter to one.","It's half past twelve."],correct:"It's quarter to one.",full:"It is quarter to one. Twelve forty-five."},
+  {hint:'¿Cómo se dice 5:00 en inglés?',opts:["It's five past o'clock.","It's half past five.","It's five o'clock.","It's o'clock five."],correct:"It's five o'clock.",full:"It is five o'clock exactly."},
+  {hint:'¿Cómo se dice 2:10 en inglés?',opts:["It's ten to two.","It's ten past two.","It's quarter past two.","It's two ten past."],correct:"It's ten past two.",full:"It is ten past two. Two ten."},
+  {hint:'¿Cómo se dice 1:50 en inglés?',opts:["It's ten past two.","It's fifty past one.","It's ten to two.","It's half past one."],correct:"It's ten to two.",full:"It is ten to two. One fifty."},
+  {hint:'¿Cómo se dice 7:30 en inglés?',opts:["It's half to seven.","It's quarter past seven.","It's half past seven.","It's seven thirty past."],correct:"It's half past seven.",full:"It is half past seven. Seven thirty."},
+  {hint:'¿Cómo se dice 4:45 en inglés?',opts:["It's quarter past four.","It's quarter to five.","It's quarter to four.","It's forty-five past four."],correct:"It's quarter to five.",full:"It is quarter to five. Four forty-five."},
+];
+
+// ═══════════ NAV ═══════════
+const LABELS=['INICIO','HORAS','REGLAS','AM/PM','LISTENING','READING','WRITING','TAREA'];
+const TOTAL=8; let cur=0;
+function go(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=n; document.getElementById('s'+n).classList.add('active');
+  document.getElementById('pfil').style.width=((n/(TOTAL-1))*100)+'%';
+  buildSteps(); window.scrollTo({top:0,behavior:'smooth'});
+  if(n===1&&!oclockBuilt) buildOclock();
+  if(n===6&&!clsBuilt) buildWritingSection('writingCls',clsData,'cls');
+  if(n===7&&!hwBuilt) buildWritingSection('writingHw',hwData,'hw');
+}
+function buildSteps(){
+  const r=document.getElementById('stepsRow'); r.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const w=document.createElement('div'); w.className='st'; w.onclick=()=>go(i);
+    const d=document.createElement('div'); d.className='sdot'+(i===cur?' active':i<cur?' done':'');
+    const l=document.createElement('div'); l.className='slbl'; l.textContent=LABELS[i];
+    w.appendChild(d); w.appendChild(l); r.appendChild(w);
+  }
+}
+buildSteps();
+
+// ═══════════ TIMER ═══════════
+let secs=40*60;
+setInterval(()=>{
+  if(secs>0) secs--;
+  const m=Math.floor(secs/60),s=secs%60;
+  const el=document.getElementById('clk');
+  el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(secs===0){el.style.borderColor='var(--muted)';el.style.color='var(--muted)';el.style.boxShadow='none';}
+},1000);
+
+// ═══════════ SPEECH ═══════════
+let resumeIV={};
+function getVoice(){
+  const vv=window.speechSynthesis.getVoices();
+  return vv.find(x=>x.lang==='en-US'&&/female|samantha|karen|victoria/i.test(x.name))||
+         vv.find(x=>x.lang==='en-US')||vv.find(x=>x.lang.startsWith('en'))||null;
+}
+function spk(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=0.82; u.pitch=1;
+  const v=getVoice(); if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+let activeBubble=null;
+function spkBubble(text,el){
+  if(activeBubble) activeBubble.classList.remove('playing');
+  el.classList.add('playing'); activeBubble=el;
+  spk(text);
+  setTimeout(()=>{el.classList.remove('playing');if(activeBubble===el)activeBubble=null;},4000);
+}
+if('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged=()=>getVoice();
+
+// ═══════════ BUILD O'CLOCK GRID ═══════════
+let oclockBuilt=false;
+function buildOclock(){
+  oclockBuilt=true;
+  const g=document.getElementById('oclockGrid');
+  OCLOCK_DATA.forEach(d=>{
+    const el=document.createElement('div'); el.className='tc';
+    el.innerHTML=`<div class="tc-time">${d.time}</div>
+      <div class="tc-en">${d.en}</div>
+      <div class="tc-es">${d.es}</div>
+      <div class="tc-tip" style="margin-top:6px"><button class="spkbtn sp-y" onclick="event.stopPropagation();spk('${d.say.replace(/'/g,"\\'")}')">🔊 Escuchar</button></div>`;
+    el.onclick=()=>{
+      el.classList.add('playing'); spk(d.say);
+      setTimeout(()=>el.classList.remove('playing'),2500);
+    };
+    g.appendChild(el);
+  });
+}
+
+// ═══════════ AUDIO PLAYERS ═══════════
+const AUDIO_TEXTS={
+  1:"Hi! My name is Laura. Let me tell you about my daily routine. I wake up at seven o'clock in the morning. I have breakfast at half past seven. My English class starts at nine o'clock. At quarter past ten, I have a short break. I have lunch at half past twelve. In the afternoon, I go to the gym at three o'clock. I get home at quarter to six. I have dinner at seven thirty PM. And I go to bed at ten o'clock at night. What time do you wake up?",
+  2:"Hello! My name is James. I am a doctor. My day is very busy. I wake up at six o'clock every morning. I arrive at the hospital at half past seven. My first appointment is at eight o'clock. At quarter past nine, I have a meeting with my team. I have lunch at one o'clock PM. In the afternoon, I see more patients. My last appointment is at quarter to five. I leave the hospital at five thirty PM. I get home at quarter past six. I cook dinner at seven PM and I go to bed at ten thirty PM. It is a long day, but I love my work!"
+};
+const isPlaying={};
+function playAud(id){
+  if(!('speechSynthesis' in window)){alert('⚠️ Usa Chrome, Edge o Safari para los audios.');return;}
+  if(isPlaying[id]){
+    window.speechSynthesis.cancel(); clearInterval(resumeIV[id]); delete resumeIV[id];
+    stopUI(id); return;
+  }
+  window.speechSynthesis.cancel();
+  [1,2].forEach(i=>{if(i!==id&&isPlaying[i]){clearInterval(resumeIV[i]);delete resumeIV[i];stopUI(i);}});
+  const u=new SpeechSynthesisUtterance(AUDIO_TEXTS[id]);
+  u.lang='en-US'; u.rate=0.82; u.pitch=1;
+  const v=getVoice(); if(v) u.voice=v;
+  u.onstart=()=>{isPlaying[id]=true;startUI(id);};
+  resumeIV[id]=setInterval(()=>{
+    if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){
+      window.speechSynthesis.pause(); window.speechSynthesis.resume();
+    }
+  },9000);
+  u.onend=()=>{clearInterval(resumeIV[id]);delete resumeIV[id];isPlaying[id]=false;stopUI(id);};
+  u.onerror=()=>{clearInterval(resumeIV[id]);delete resumeIV[id];isPlaying[id]=false;stopUI(id);};
+  window.speechSynthesis.speak(u);
+}
+function startUI(id){
+  document.getElementById('pb'+id).textContent='⏸';
+  document.getElementById('ast'+id).innerHTML='<span class="pls"></span>REPRODUCIENDO...';
+  document.querySelectorAll('#wf'+id+' .wb').forEach(b=>b.classList.add('on'));
+}
+function stopUI(id){
+  document.getElementById('pb'+id).textContent='▶';
+  document.getElementById('ast'+id).textContent='LISTO 🎵';
+  document.querySelectorAll('#wf'+id+' .wb').forEach(b=>b.classList.remove('on'));
+  isPlaying[id]=false;
+}
+function togTr(id){
+  const el=document.getElementById(id); el.classList.toggle('show');
+  el.previousElementSibling.textContent=el.classList.contains('show')?'📄 OCULTAR TRANSCRIPCIÓN':'📄 VER TRANSCRIPCIÓN';
+}
+
+// ═══════════ QUIZ ═══════════
+const qscores={};
+const QGROUPS={'sc-lis':['q1','q2','q3','q4'],'sc-read':['r1','r2','r3','r4'],'sc-hwlis':['h1','h2','h3','h4'],'sc-hwread':['hr1','hr2','hr3','hr4']};
+function ans(qid,btn,ok){
+  const el=document.getElementById(qid);
+  if(el.classList.contains('correct')||el.classList.contains('incorrect'))return;
+  el.querySelectorAll('.ob').forEach(b=>b.disabled=true);
+  el.classList.add(ok?'correct':'incorrect');
+  btn.classList.add(ok?'ok':'no');
+  document.getElementById('fb-'+qid).textContent=ok?'✅ ¡Correcto!':'❌ No es correcto. Vuelve a escuchar/leer para encontrar la respuesta.';
+  qscores[qid]=ok?1:0;
+  for(const [sc,qs] of Object.entries(QGROUPS)){
+    if(qs.includes(qid)&&qs.every(q=>qscores[q]!==undefined))showScore(sc,qs);
+  }
+}
+function showScore(scId,qs){
+  const c=qs.reduce((a,q)=>a+(qscores[q]||0),0),t=qs.length;
+  const el=document.getElementById(scId); el.classList.add('show');
+  const e=c===t?'🏆':c>=t/2?'👍':'💪';
+  const m=c===t?'¡Perfecto! Todas correctas.':c>=t/2?'¡Bien! Sigue así.':'¡Repasa el material!';
+  el.innerHTML=`<div class="slbl">${e} RESULTADO</div><div class="snum">${c}/${t}</div><div class="slbl">${m}</div>`;
+}
+
+// ═══════════ WRITING ═══════════
+let clsBuilt=false, hwBuilt=false;
+function buildWritingSection(containerId,data,prefix){
+  if(prefix==='cls') clsBuilt=true; else hwBuilt=true;
+  const c=document.getElementById(containerId);
+  data.forEach((d,i)=>{
+    const id=prefix+'_'+i;
+    const div=document.createElement('div'); div.className='wex'; div.id='wex_'+id;
+    div.innerHTML=`
+      <div class="wlabel"><div class="wnum">${i+1}</div>💭 ${d.hint}</div>
+      <div class="wrow">
+        <span id="wblank_${id}" class="wblank-display">____________</span>
+        <button class="spkbtn sp-y" style="margin-left:6px" onclick="spk('${d.full.replace(/'/g,"\\'").replace(/"/g,'\\"')}')">🔊</button>
+      </div>
+      <div class="wopts" id="wopts_${id}"></div>
+      <div class="wfb" id="wfb_${id}"></div>`;
+    c.appendChild(div);
+    const optsEl=document.getElementById('wopts_'+id);
+    const shuffled=[...d.opts].sort(()=>Math.random()-.5);
+    shuffled.forEach(o=>{
+      const b=document.createElement('button'); b.className='wopt';
+      b.textContent=o;
+      b.onclick=()=>pickOpt(id,o,d.correct,b,d.full);
+      optsEl.appendChild(b);
+    });
+  });
+}
+function pickOpt(id,val,correct,btn,full){
+  const ex=document.getElementById('wex_'+id);
+  if(ex.classList.contains('correct')||ex.classList.contains('incorrect'))return;
+  document.querySelectorAll('#wopts_'+id+' .wopt').forEach(b=>b.disabled=true);
+  const bl=document.getElementById('wblank_'+id);
+  bl.textContent=val;
+  bl.style.color=val===correct?'var(--ng)':'var(--nr)';
+  bl.style.borderColor=val===correct?'var(--ng)':'var(--nr)';
+  if(val===correct){
+    ex.classList.add('correct'); btn.classList.add('ok');
+    document.getElementById('wfb_'+id).textContent='✅ ¡Correcto!';
+    spk(full);
+  } else {
+    ex.classList.add('incorrect'); btn.classList.add('no');
+    document.getElementById('wfb_'+id).textContent='❌ Respuesta correcta: '+correct;
+    document.querySelectorAll('#wopts_'+id+' .wopt').forEach(b=>{if(b.textContent===correct) b.classList.add('ok');});
+  }
+}
+function checkAllW(containerId,scId,data,prefix){
+  const correct=document.querySelectorAll('#'+containerId+' .wex.correct').length;
+  const t=data.length;
+  const el=document.getElementById(scId); el.classList.add('show');
+  const e=correct===t?'🏆':correct>=t/2?'👍':'💪';
+  const m=correct===t?'¡Perfecto!':correct>=Math.ceil(t/2)?'¡Bien! Revisa las marcadas.':'¡Sigue practicando!';
+  el.innerHTML=`<div class="slbl">${e} RESULTADO</div><div class="snum">${correct}/${t}</div><div class="slbl">${m}</div>`;
+}
+function resetAllW(containerId,scId,data,prefix){
+  document.getElementById(containerId).innerHTML='';
+  document.getElementById(scId).classList.remove('show');
+  if(prefix==='cls') clsBuilt=false; else hwBuilt=false;
+  buildWritingSection(containerId,data,prefix);
+}
+</script>
+</body>
+</html>
